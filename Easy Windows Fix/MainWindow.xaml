@@ -1,0 +1,92 @@
+﻿<Window x:Class="Easy_Windows_Fix.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Easy_Windows_Fix"
+        mc:Ignorable="d"
+        
+        Title="MainWindow" 
+        Height="450" Width="927" 
+        Loaded="MainWindow_Loaded" 
+        WindowStartupLocation="CenterScreen" 
+        Style="{DynamicResource RogWindowStyle}">
+    <Grid Margin="8">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="399" />
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="0" Margin="6,6,6,0" VerticalAlignment="Top" Height="335">
+            <TextBlock FontWeight="Bold" FontSize="14">Easy Windows Fix</TextBlock>
+            <TextBlock Margin="0,8,0,4">Predefined actions</TextBlock>
+            <Button x:Name="SfcButton" Margin="0,4,0,0" Click="SfcButton_Click" Style="{StaticResource RogButtonStyle}">Run SFC /scannow</Button>
+            <Button x:Name="DismButton" Margin="0,4,0,0" Click="DismButton_Click" Style="{StaticResource RogButtonStyle}">Run DISM /Online /Cleanup-Image /CheckHealth</Button>
+            <Button x:Name="IpConfigButton" Margin="0,4,0,0" Click="IpConfigButton_Click" Style="{StaticResource RogButtonStyle}">Run ipconfig /all</Button>
+
+            <Separator Margin="0,8,0,8" />
+            <TextBlock>Custom command</TextBlock>
+            <TextBox x:Name="CommandTextBox" Margin="0,4,0,0" Text="" Style="{StaticResource RogTextBoxStyle}" />
+            <TextBox x:Name="ArgsTextBox" Margin="0,4,0,0" Text="" ToolTip="Optional arguments" Style="{StaticResource RogTextBoxStyle}" />
+            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                <Button x:Name="RunButton" Click="RunButton_Click" Style="{StaticResource RogButtonStyle}">Run</Button>
+                <Button x:Name="CancelButton" Margin="6,0,0,0" Click="CancelButton_Click" Style="{StaticResource RogButtonStyle}">Cancel</Button>
+            </StackPanel>
+
+            <TextBlock Margin="0,12,0,0">Status</TextBlock>
+            <TextBlock x:Name="StatusText" Margin="0,4,0,0">Idle</TextBlock>
+
+            <TextBlock Margin="0,12,0,0">Background</TextBlock>
+            <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                <Button x:Name="UseProjectBackgroundButton" Click="UseProjectBackgroundButton_Click" Style="{StaticResource RogButtonStyle}">Use Project Background</Button>
+                <Button x:Name="ChooseBackgroundButton" Margin="6,0,0,0" Click="ChooseBackgroundButton_Click" Style="{StaticResource RogButtonStyle}">Choose Background...</Button>
+                <Button x:Name="ResetBackgroundButton" Margin="6,0,0,0" Click="ResetBackgroundButton_Click" Style="{StaticResource RogButtonStyle}">Reset</Button>
+            </StackPanel>
+        </StackPanel>
+
+        <Grid Grid.Column="1" Margin="6,6,6,6">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="120" />
+            </Grid.RowDefinitions>
+            <TabControl Grid.Row="0">
+                <TabItem Header="Output">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="36" />
+                        </Grid.RowDefinitions>
+                        <RichTextBox x:Name="OutputBox" Grid.Row="0" IsReadOnly="True" VerticalScrollBarVisibility="Auto" Style="{StaticResource RogRichTextBoxStyle}" />
+                        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <ProgressBar x:Name="RunProgressBar" Width="180" Height="12" Style="{StaticResource RogProgressBar}" Visibility="Collapsed" IsIndeterminate="True" Margin="0,0,12,0" />
+                            <Button x:Name="SaveButton" Margin="6,0,0,0" Click="SaveButton_Click" Style="{StaticResource RogButtonStyle}">Save Output</Button>
+                        </StackPanel>
+                    </Grid>
+                </TabItem>
+                <TabItem Header="Logs">
+                    <Grid Margin="6">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="36" />
+                            <RowDefinition Height="*" />
+                        </Grid.RowDefinitions>
+                        <StackPanel Orientation="Horizontal" Grid.Row="0">
+                            <ComboBox x:Name="LogFilesCombo" Width="360" />
+                            <Button x:Name="RefreshLogsButton" Margin="6,0,0,0" Click="RefreshLogsButton_Click" Style="{StaticResource RogButtonStyle}">Refresh</Button>
+                            <Button x:Name="LoadLogButton" Margin="6,0,0,0" Click="LoadLogButton_Click" Style="{StaticResource RogButtonStyle}">Load</Button>
+                            <Button x:Name="OpenLogsButton" Margin="6,0,0,0" Click="OpenLogsButton_Click" Style="{StaticResource RogButtonStyle}">Open Folder</Button>
+                            <CheckBox x:Name="FilterErrorsCheckBox" Margin="12,0,0,0" VerticalAlignment="Center">Errors only</CheckBox>
+                        </StackPanel>
+                        <RichTextBox x:Name="LogBox" Grid.Row="1" IsReadOnly="True" VerticalScrollBarVisibility="Auto" Style="{StaticResource RogRichTextBoxStyle}" />
+                    </Grid>
+                </TabItem>
+            </TabControl>
+
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,8,0,0">
+                <TextBlock VerticalAlignment="Center" Margin="0,0,8,0">Last exit code:</TextBlock>
+                <TextBlock x:Name="ExitCodeText" VerticalAlignment="Center">N/A</TextBlock>
+            </StackPanel>
+
+        </Grid>
+
+    </Grid>
+</Window>
