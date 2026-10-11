@@ -485,5 +485,10 @@ namespace Easy_Windows_Fix
                 _cts = null;
             }
         }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            Close();
+        }
     }
 }

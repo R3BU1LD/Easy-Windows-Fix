@@ -7,10 +7,10 @@
         mc:Ignorable="d"
         
         Title="MainWindow" 
-        Height="450" Width="927" 
+        Height="600" Width="1380" 
         Loaded="MainWindow_Loaded" 
         WindowStartupLocation="CenterScreen" 
-        Style="{DynamicResource RogWindowStyle}">
+        Style="{DynamicResource RogWindowStyle}" ResizeMode="CanResizeWithGrip" Cursor="Hand" WindowStyle="None">
     <Grid Margin="8">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="399" />
@@ -87,6 +87,7 @@
             </StackPanel>
 
         </Grid>
+        <Button Content="Exit" HorizontalAlignment="Left" Margin="338,10,0,0" VerticalAlignment="Top" Height="31" Width="51" Background="{x:Null}" BorderBrush="Red" Foreground="White" Click="Button_Click"/>
 
     </Grid>
 </Window>
