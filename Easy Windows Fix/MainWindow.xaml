@@ -5,12 +5,12 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Easy_Windows_Fix"
         mc:Ignorable="d"
-        
+        MouseDown="Window_MouseDown"
         Title="MainWindow" 
         Height="600" Width="1635" 
         Loaded="MainWindow_Loaded" 
         WindowStartupLocation="CenterScreen" 
-        Style="{DynamicResource RogWindowStyle}" ResizeMode="CanResizeWithGrip" Cursor="Hand" WindowStyle="None">
+        Style="{DynamicResource RogWindowStyle}" ResizeMode="CanResizeWithGrip" Cursor="Hand" WindowStyle="None" AllowDrop="True">
     <Grid Margin="8">
         <Grid.RowDefinitions>
             <RowDefinition Height="99*"/>
@@ -22,14 +22,20 @@
         </Grid.ColumnDefinitions>
 
         <StackPanel Grid.Column="0" Margin="6,6,6,0" VerticalAlignment="Top" Height="380">
-            <TextBlock FontWeight="Bold" FontSize="14">Easy Windows Fix</TextBlock>
-            <TextBlock Margin="0,8,0,4">Predefined actions</TextBlock>
+            <TextBlock FontWeight="Bold" FontSize="18">
+                <TextBlock.Foreground>
+                    <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                        <GradientStop Color="White"/>
+                        <GradientStop Color="#FFE00000" Offset="1"/>
+                    </LinearGradientBrush>
+                </TextBlock.Foreground>Easy Windows Fix</TextBlock>
+            <TextBlock Margin="0,8,0,4" FontSize="10">Predefined actions</TextBlock>
             <Button x:Name="SfcButton" Margin="0,4,0,0" Click="SfcButton_Click" Style="{StaticResource RogButtonStyle}" Height="29">Run SFC /scannow</Button>
             <Button x:Name="DismButton" Margin="0,4,0,0" Click="DismButton_Click" Style="{StaticResource RogButtonStyle}" Height="37">Run DISM /Online /Cleanup-Image /CheckHealth</Button>
             <Button x:Name="IpConfigButton" Margin="0,4,0,0" Click="IpConfigButton_Click" Style="{StaticResource RogButtonStyle}" Height="41">Run ipconfig /all</Button>
 
             <Separator Margin="0,8,0,8" />
-            <TextBlock>Custom command</TextBlock>
+            <TextBlock FontSize="10">Custom command</TextBlock>
             <TextBox x:Name="CommandTextBox" Margin="0,4,0,0" Text="" Style="{StaticResource RogTextBoxStyle}" />
             <TextBox x:Name="ArgsTextBox" Margin="0,4,0,0" Text="" ToolTip="Optional arguments" Style="{StaticResource RogTextBoxStyle}" />
             <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
@@ -40,7 +46,7 @@
             <TextBlock Margin="0,12,0,0">Status</TextBlock>
             <TextBlock x:Name="StatusText" Margin="0,4,0,0">Idle</TextBlock>
 
-            <TextBlock Margin="0,12,0,0">Background</TextBlock>
+            <TextBlock Margin="0,12,0,0" FontSize="10">Background</TextBlock>
             <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
                 <Button x:Name="ChooseBackgroundButton" Margin="6,0,0,0" Click="ChooseBackgroundButton_Click" Style="{StaticResource RogButtonStyle}" FontSize="11">Choose Background...</Button>
                 <Button x:Name="ResetBackgroundButton" Click="ResetBackgroundButton_Click" Style="{StaticResource RogButtonStyle}" Content="Reset" Width="208"/>
@@ -52,14 +58,14 @@
                 <RowDefinition Height="*" />
                 <RowDefinition Height="120" />
             </Grid.RowDefinitions>
-            <TabControl Grid.Row="0">
+            <TabControl Grid.Row="0" BorderBrush="Red">
                 <TabItem Header="Output">
-                    <Grid>
+                    <Grid Background="Black">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="*" />
                             <RowDefinition Height="36" />
                         </Grid.RowDefinitions>
-                        <RichTextBox x:Name="OutputBox" Grid.Row="0" IsReadOnly="True" VerticalScrollBarVisibility="Auto" Style="{StaticResource RogRichTextBoxStyle}" />
+                        <RichTextBox x:Name="OutputBox" Grid.Row="0" IsReadOnly="True" VerticalScrollBarVisibility="Auto" Style="{StaticResource RogRichTextBoxStyle}" Opacity="0.8" />
                         <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
                             <ProgressBar x:Name="RunProgressBar" Width="180" Height="12" Style="{StaticResource RogProgressBar}" Visibility="Collapsed" IsIndeterminate="True" Margin="0,0,12,0" />
                             <Button x:Name="SaveButton" Margin="6,0,0,0" Click="SaveButton_Click" Style="{StaticResource RogButtonStyle}">Save Output</Button>

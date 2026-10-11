@@ -490,5 +490,18 @@ namespace Easy_Windows_Fix
         {
             Close();
         }
+
+
+
+        private void Window_MouseDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
+        {
+            // Controleer of de LINKERmuisknop de actie heeft veroorzaakt
+            if (e.LeftButton == System.Windows.Input.MouseButtonState.Pressed)
+            {
+                // Start het slepen van het venster
+                this.DragMove();
+            }
+        }
     }
+
 }
